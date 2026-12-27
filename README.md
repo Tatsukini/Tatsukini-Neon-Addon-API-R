@@ -3,7 +3,7 @@
 **NEON//SCOPE 插件公共 API 层 · 稳定版（R）频道版本**
 
 > **双版本强分离**：本仓库是稳定版频道版本；Canary 版本见 [`Tatsukini/Tatsukini-Neon-Addon-API`](https://github.com/Tatsukini/Tatsukini-Neon-Addon-API)。
-> 两个版本只在每月底同步一次；当前 Canary 版本为 `1.1.0`（apiVersion 3，带 `audio.analyze` / `timeline` 包装），稳定版保持 `1.0.0`（apiVersion 1），不向下兼容旧稳定版的逻辑相反：**由稳定版在月底向上对齐 Canary**。
+> Stable 和 Canary 分别维护。月底同步须经过宿主兼容性验收。
 
 ## 安装
 
@@ -13,7 +13,7 @@ NEON//SCOPE → 设置 → 插件 → 从 GitHub 安装：
 Tatsukini/Tatsukini-Neon-Addon-API-R
 ```
 
-要求 **NEON//SCOPE apiVersion 1 及以上**（当前稳定版 `1117_5` 即可加载；1117_5 使用内置插件管理，不需要外部管理器）。
+要求 **NEON//SCOPE apiVersion 1 及以上**（稳定版 `1117_5` 和 `1228_01` 均可加载；两版均 使用内置插件管理，不需要外部管理器）。
 
 > 它是**可选**的。别的插件应先检测 `window.TatsukiniNeonAddon` 是否存在，不存在就退回自己的实现——不要硬依赖它。
 
@@ -57,7 +57,7 @@ if (api) {
 
 ## 与 Canary 版本的差异
 
-- 本 R 版本面向稳定版 `1117_5` / `apiVersion 1`；不含 Canary `1.1.0` 新增的宿主扩展工具箱（`analyzeAudio` / `getAnalysis` / `timeline.*` 包装）——这些依赖 1222_04+ 的宿主 API 3。
+- 本 R 版本面向稳定版 `1117_5`、`1228_01` / `apiVersion 1`；不含 Canary `1.1.0` 新增的宿主扩展工具箱（`analyzeAudio` / `getAnalysis` / `timeline.*` 包装）——这些依赖 1222_04+ 的宿主 API 3。
 - 月底同步时，本仓库会随稳定版一起向上对齐 Canary 当前版本；在此之前不要拿 Canary 的改动覆盖本仓库。
 
 ## 许可

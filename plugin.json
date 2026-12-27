@@ -1,10 +1,10 @@
 {
   "name": "Tatsukini-Neon-Addon-API-R",
   "id": "tatsukini-neon-addon-api-r",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "entry": "index.js",
-  "description": "NEON//SCOPE 插件公共 API 层 · 稳定版（R）频道版本（面向 1117_5 / apiVersion 1；Canary 版本见 Tatsukini-Neon-Addon-API）",
+  "description": "Stable · API 1，支持 1117_5 及 1228_01，使用内置管理器。",
   "author": "Tatsukini",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/Tatsukini/Tatsukini-Neon-Addon-API-R",
@@ -16,5 +16,10 @@
     "library",
     "addon",
     "stable"
-  ]
+  ],
+  "compatibility": {
+    "channels": [
+      "stable"
+    ]
+  }
 }
