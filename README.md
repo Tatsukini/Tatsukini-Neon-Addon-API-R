@@ -13,7 +13,7 @@ NEON//SCOPE → 设置 → 插件 → 从 GitHub 安装：
 Tatsukini/Tatsukini-Neon-Addon-API-R
 ```
 
-要求 **NEON//SCOPE apiVersion 1 及以上**（稳定版 `1117_5` 和 `1228_01` 均可加载；两版均 使用内置插件管理，不需要外部管理器）。
+此候选版要求 **Stable 宿主 API 3**。稳定版 1117_5 和 1228_01 保留使用 v1.0.1。
 
 > 它是**可选**的。别的插件应先检测 `window.TatsukiniNeonAddon` 是否存在，不存在就退回自己的实现——不要硬依赖它。
 
@@ -35,7 +35,7 @@ if (api) {
 
 | 成员 | 说明 |
 | --- | --- |
-| `version` | API 层版本号：本 R 版本为 `1`（Canary 1.1.0 为 `2`） |
+| `version` | 公共工具层版本 `2`，宿主接口 `hostApiVersion` 为 `3` |
 | `scope` | 注入方插件的 id@version |
 | `clamp(v, a, b)` | 数值钳制 |
 | `lerp(a, b, t)` | 线性插值 |
@@ -55,11 +55,11 @@ if (api) {
 
 注册表在进程内共享；热重载本插件时保留已有注册项，只替换工具层。
 
-## 与 Canary 版本的差异
+## 1.2.2 兼容范围
 
-- 本 R 版本面向稳定版 `1117_5`、`1228_01` / `apiVersion 1`；不含 Canary `1.1.0` 新增的宿主扩展工具箱（`analyzeAudio` / `getAnalysis` / `timeline.*` 包装）——这些依赖 1222_04+ 的宿主 API 3。
-- 月底同步时，本仓库会随稳定版一起向上对齐 Canary 当前版本；在此之前不要拿 Canary 的改动覆盖本仓库。
+Stable API 3 候选版使用此版。旧宿主 1117_5、1228_01 使用 v1.0.1，尚未发布的 R 候选版不替换历史版本。
+公共工具层 v2 提供 capabilities、hasCapability、registerShader、scenes、setStageOutput、analyzeAudio、getAnalysis、addTimelineEffects、addTimelineCue、generatedTimelineCues 和 removeTimelineGenerated。
 
 ## 许可
 
-GPL-3.0-or-later，与 NEON//SCOPE 稳定版频道一致（Canary 版本为 AGPL-3.0-or-later）。
+本组件适用 GPL-3.0-or-later。宿主与其他组件分别以各自的 LICENSE 为准。

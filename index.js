@@ -6,7 +6,7 @@
 // 而不是各自在页面里重复实现同一套工具。
 
 const GLOBAL_KEY = 'TatsukiniNeonAddon';
-const API_VERSION = 1;
+const API_VERSION = 2;
 
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -39,10 +39,28 @@ function spectrumBands(frame, bands = 48) {
   return out;
 }
 
+let active;
 export async function activate(context) {
+  if (context.apiVersion !== 3 || context.version?.channel !== 'stable')
+    throw Error('此公共 API 需要 stable 频道的宿主 API 3');
   const registry = new Map();
   const api = {
     version: API_VERSION,
+    hostApiVersion: context.apiVersion,
+    channel: context.version.channel,
+    capabilities: Array.from(context.capabilities || []),
+    hasCapability: key => Boolean(context.capabilities?.includes(key)),
+    scenes: context.scenes,
+    setStageOutput: state => context.setStageOutput(state),
+    registerShader: shader => context.registerShader(shader),
+    hasAudioAnalysis: () => typeof context.audio?.analyze === 'function',
+    hasTimeline: () => typeof context.timeline?.addEffects === 'function',
+    analyzeAudio: options => context.audio?.analyze?.(options) ?? Promise.resolve(null),
+    getAnalysis: () => context.audio?.getAnalysis?.() ?? null,
+    addTimelineEffects: items => context.timeline?.addEffects?.(items) ?? [],
+    addTimelineCue: cue => context.timeline?.addCue?.(cue) ?? [],
+    generatedTimelineCues: () => context.timeline?.generated?.() ?? [],
+    removeTimelineGenerated: () => context.timeline?.removeGenerated?.() ?? 0,
     scope: `${context.plugin.id}@${context.plugin.version}`,
 
     // ── 工具 ──────────────────────────────────────────────
@@ -78,7 +96,7 @@ export async function activate(context) {
     register(name, value) {
       if (typeof name !== 'string' || !name) throw new Error('register 需要字符串名字');
       registry.set(name, value);
-      return () => registry.delete(name);
+      return () => registry.get(name) === value && registry.delete(name);
     },
     get(name, fallback = null) {
       return registry.has(name) ? registry.get(name) : fallback;
@@ -95,10 +113,13 @@ export async function activate(context) {
       if (!registry.has(key)) registry.set(key, previous.get(key));
     }
   }
+  active = api;
   window[GLOBAL_KEY] = api;
-  context.toast('插件公共 API 已就绪（Tatsukini-Neon-Addon-API）', 'info');
+  context.toast('插件公共 API 已就绪 · ' + context.plugin.id, 'info');
 }
 
-export async function deactivate() {
-  if (window[GLOBAL_KEY]) delete window[GLOBAL_KEY];
+export async function deactivate({ reload = false } = {}) {
+  if (reload) return;
+  if (active && window[GLOBAL_KEY] === active) delete window[GLOBAL_KEY];
+  active = null;
 }

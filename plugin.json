@@ -1,10 +1,10 @@
 {
   "name": "Tatsukini-Neon-Addon-API-R",
   "id": "tatsukini-neon-addon-api-r",
-  "version": "1.0.1",
-  "apiVersion": 1,
+  "version": "1.2.2",
+  "apiVersion": 3,
   "entry": "index.js",
-  "description": "Stable · API 1，支持 1117_5 及 1228_01，使用内置管理器。",
+  "description": "Stable · 宿主 API 3 · 公共工具层 v2，含音频分析、时间轴、场景、舞台和着色器接口",
   "author": "Tatsukini",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/Tatsukini/Tatsukini-Neon-Addon-API-R",
@@ -20,6 +20,7 @@
   "compatibility": {
     "channels": [
       "stable"
-    ]
+    ],
+    "minVersion": "0.1.4"
   }
 }
