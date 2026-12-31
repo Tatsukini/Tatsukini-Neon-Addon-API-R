@@ -1,7 +1,7 @@
 {
   "name": "Tatsukini-Neon-Addon-API-R",
   "id": "tatsukini-neon-addon-api-r",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "apiVersion": 3,
   "entry": "index.js",
   "description": "Stable · 宿主 API 3 · 公共工具层 v2，含音频分析、时间轴、场景、舞台和着色器接口",

@@ -55,7 +55,9 @@ if (api) {
 
 注册表在进程内共享；热重载本插件时保留已有注册项，只替换工具层。
 
-## 1.2.2 兼容范围
+## 1.2.3 兼容范围
+
+配合新版宿主，从 R 1.0.1 热更新时保留本次会话的注册项。注册项不跨频道继承，也不写入磁盘。
 
 Stable API 3 候选版使用此版。旧宿主 1117_5、1228_01 使用 v1.0.1，尚未发布的 R 候选版不替换历史版本。
 公共工具层 v2 提供 capabilities、hasCapability、registerShader、scenes、setStageOutput、analyzeAudio、getAnalysis、addTimelineEffects、addTimelineCue、generatedTimelineCues 和 removeTimelineGenerated。

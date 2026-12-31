@@ -43,7 +43,8 @@ let active;
 export async function activate(context) {
   if (context.apiVersion !== 3 || context.version?.channel !== 'stable')
     throw Error('此公共 API 需要 stable 频道的宿主 API 3');
-  const registry = new Map();
+  // The v1 host bridge snapshots entries before the old module clears its global.
+  const registry = new Map(context.previousAddonEntries || []);
   const api = {
     version: API_VERSION,
     hostApiVersion: context.apiVersion,
@@ -107,9 +108,10 @@ export async function activate(context) {
   };
 
   const previous = window[GLOBAL_KEY];
-  if (previous && typeof previous === 'object') {
+  if (previous?.scope?.startsWith(context.plugin.id + '@') &&
+      typeof previous.list === 'function' && typeof previous.get === 'function') {
     // 热重载时保留已有注册项，只换工具层。
-    for (const key of previous.list ? previous.list() : []) {
+    for (const key of previous.list()) {
       if (!registry.has(key)) registry.set(key, previous.get(key));
     }
   }
