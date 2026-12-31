@@ -13,7 +13,7 @@ NEON//SCOPE → 设置 → 插件 → 从 GitHub 安装：
 Tatsukini/Tatsukini-Neon-Addon-API-R
 ```
 
-此候选版要求 **Stable 宿主 API 3**。稳定版 1117_5 和 1228_01 保留使用 v1.0.1。
+此版本要求 **Stable 宿主 API 3**。稳定版 1117_5 和 1228_01 保留使用 v1.0.1。
 
 > 它是**可选**的。别的插件应先检测 `window.TatsukiniNeonAddon` 是否存在，不存在就退回自己的实现——不要硬依赖它。
 
@@ -59,7 +59,7 @@ if (api) {
 
 配合新版宿主，从 R 1.0.1 热更新时保留本次会话的注册项。注册项不跨频道继承，也不写入磁盘。
 
-Stable API 3 候选版使用此版。旧宿主 1117_5、1228_01 使用 v1.0.1，尚未发布的 R 候选版不替换历史版本。
+V0.2.0_Stable_0101 起的 API 3 宿主使用此版。旧宿主 1117_5、1228_01 使用 v1.0.1。
 公共工具层 v2 提供 capabilities、hasCapability、registerShader、scenes、setStageOutput、analyzeAudio、getAnalysis、addTimelineEffects、addTimelineCue、generatedTimelineCues 和 removeTimelineGenerated。
 
 ## 许可
